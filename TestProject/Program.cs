@@ -5,15 +5,15 @@ class HackerSimEffects
 {
     static void Main()
     {
-        // Random generator used across the app for non-deterministic effects
+        // Random generator used for effects
         Random rand = new Random();
         bool running = true;
 
-        // Main menu loop — repeats until user chooses to exit
+        // Main menu repeats until user chooses to exit
         while (running)
         {
             Console.Clear();
-            WriteSlow("=== HACKER SIMULATOR ===\n", 25); // Fancy slow-printed title
+            WriteSlow("=== HACKER SIMULATOR ===\n", 25); // slow printed title
             Console.WriteLine("1. Scan Network");
             Console.WriteLine("2. Brute-force Login");
             Console.WriteLine("3. Download Data");
@@ -43,7 +43,7 @@ class HackerSimEffects
                     break;
             }
 
-            // Pause before returning to menu so user can see output (unless exiting)
+            // Pause before returning to menu so user can see output
             if (running)
             {
                 Console.WriteLine("\nPress any key to return to menu...");
@@ -52,12 +52,9 @@ class HackerSimEffects
         }
     }
 
-    /// <summary>
+    
     /// Writes text to the console character-by-character with a delay between characters.
-    /// This creates a "typewriter" effect.
-    /// </summary>
-    /// <param name="text">Text to display</param>
-    /// <param name="delay">Delay in milliseconds between characters (default 30ms)</param>
+
     static void WriteSlow(string text, int delay = 30)
     {
         foreach (char c in text)
@@ -67,11 +64,9 @@ class HackerSimEffects
         }
     }
 
-    /// <summary>
+    
     /// Simulates scanning a network by printing a few pseudo-random local IP addresses.
-    /// Uses the Random instance passed in for variety.
-    /// </summary>
-    /// <param name="rand">Random instance for generating IP octets</param>
+
     static void ScanNetwork(Random rand)
     {
         Console.WriteLine("\n[ SCANNING NETWORK... ]\n");
@@ -86,11 +81,10 @@ class HackerSimEffects
         }
     }
 
-    /// <summary>
+    
     /// Simulates a brute-force login attempt by cycling through a set of common passwords.
     /// Asks the user for a target IP but does not perform any real network activity.
-    /// </summary>
-    /// <param name="rand">Random instance passed for consistency (not used inside now, but kept for potential future use)</param>
+>
     static void BruteForce(Random rand)
     {
         Console.Write("\nTarget IP: ");
@@ -115,10 +109,10 @@ class HackerSimEffects
         Console.ResetColor();
     }
 
-    /// <summary>
+
     /// Simulates downloading data by displaying a progress bar and finishing with a "saved file" message.
-    /// No network I/O is performed; this is text-only simulation.
-    /// </summary>
+    /// No network I/O is performed; this is text only simulation.
+
     static void DownloadData()
     {
         Console.WriteLine("\n[ ESTABLISHING SECURE LINK TO REMOTE SERVER... ]");
